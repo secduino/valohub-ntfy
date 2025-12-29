@@ -1,0 +1,59 @@
+# ValoHub Ntfy Server Configuration
+# ============================================
+# Render Web Service için optimize edilmiş
+# ============================================
+
+# Base URL (Render domain)
+base-url: "https://valohub-ntfy.onrender.com"
+
+# Port (Render $PORT kullanır)
+listen-http: ":${PORT:-80}"
+
+# Cache ayarları (Render free tier için minimal)
+cache-file: ""
+cache-duration: "1h"
+
+# Attachment'lar (kapalı - Render disk limiti)
+attachment-cache-dir: ""
+attachment-total-size-limit: "0"
+attachment-file-size-limit: "0"
+attachment-expiry-duration: "0"
+
+# Auth ayarları
+# Publish sadece backend/worker tarafından yapılabilir
+auth-file: ""
+auth-default-access: "read-only"
+
+# ACL (Access Control List)
+# valohub/* topic'leri için herkes subscribe olabilir
+# Publish için token gerekli (opsiyonel)
+
+# Visitor limitleri (spam koruması)
+visitor-subscription-limit: 50
+visitor-request-limit-burst: 60
+visitor-request-limit-replenish: "1s"
+visitor-message-daily-limit: 0
+visitor-email-limit-burst: 0
+
+# Keepalive (bağlantı canlı tutma)
+keepalive-interval: "45s"
+
+# Log seviyesi
+log-level: "info"
+log-format: "text"
+
+# Web UI (opsiyonel - test için)
+enable-web: false
+
+# Metrics (Render monitoring için)
+enable-metrics: false
+
+# CORS (Flutter app için)
+# Render otomatik handle eder, ama ekstra güvenlik için:
+# (Not: ntfy CORS'u kendi handle eder)
+
+# Upstream server (ana ntfy.sh kullanılmaz, self-hosted)
+upstream-base-url: ""
+
+# Behind proxy (Render load balancer)
+behind-proxy: true
